@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Settings · Switchboard</title><link rel="stylesheet" href="styles/app.css"><script type="module" src="js/options.js"></script></head>
+<body class="workspace"><header class="workspace-header"><a href="index.html" class="brand"><img src="images/mark.svg" alt="" width="36" height="36">Switchboard</a><nav aria-label="Main navigation"><a href="profiles.html">Profiles</a><a href="options.html" aria-current="page">Settings</a></nav><a class="manager-link" href="chrome://extensions/" data-open="chrome://extensions/">Chrome extensions ↗</a></header>
+<main class="settings-main"><div class="page-intro"><span class="eyebrow">MAKE IT YOURS</span><h1>A calmer browser.<br>Your way.</h1><p>Small preferences for the way you work.</p></div>
+<form id="options-form"><fieldset disabled id="options-fields"><section class="settings-section"><div><h2>The popup</h2><p>Choose what’s front and center.</p></div><div class="setting-rows">
+<label class="setting-row"><span>Show the header<small>Keep the Switchboard name at the top.</small></span><input type="checkbox" role="switch" class="switch" name="showHeader"></label>
+<label class="setting-row"><span>Show search<small>Find extensions by name. Press / to jump in.</small></span><input type="checkbox" role="switch" class="switch" name="searchBox"></label>
+<label class="setting-row"><span>Show extension settings<small>A shortcut to each extension’s own options.</small></span><input type="checkbox" role="switch" class="switch" name="showOptions"></label>
+</div></section>
+<section class="settings-section"><div><h2>Order &amp; grouping</h2><p>Make a long list feel shorter.</p></div><div class="setting-rows">
+<label class="setting-row"><span>Group apps separately<small>Keep apps and extensions in their own sections.</small></span><input type="checkbox" role="switch" class="switch" name="groupApps"></label>
+<label class="setting-row"><span>Apps first<small>Place the apps section above extensions.</small></span><input type="checkbox" role="switch" class="switch" name="appsFirst"></label>
+<label class="setting-row"><span>Enabled extensions first<small>Bring the extensions you’re using to the top.</small></span><input type="checkbox" role="switch" class="switch" name="enabledFirst"></label>
+</div></section>
+<section class="settings-section"><div><h2>Profiles &amp; lists</h2><p>A setup for every kind of day.</p></div><div class="setting-rows">
+<label class="setting-row"><span>Show special lists as profiles<small>Add Favorites and Always On to the profile shortcuts.</small></span><input type="checkbox" role="switch" class="switch" name="showReserved"></label>
+<label class="setting-row"><span>Protect Always On when pausing<small>Keep that list enabled when you pause extensions. Profiles always include it.</small></span><input type="checkbox" role="switch" class="switch" name="keepAlwaysOn"></label>
+</div></section></fieldset><div class="form-footer"><div id="message" class="message" role="status" hidden></div><button type="submit" class="primary-button" id="save" disabled>Save preferences</button></div></form>
+<aside class="storage-note"><span class="status-dot" aria-hidden="true"></span><div><strong id="storage-status">Chrome storage</strong><p id="storage-description">Loading storage status…</p></div></aside><footer class="page-footer"><span>Switchboard · 1.0</span><span>Follows your system’s light or dark appearance.</span></footer></main></body></html>

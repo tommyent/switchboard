@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Switchboard</title><link rel="stylesheet" href="styles/app.css"><script type="module" src="js/popup.js"></script></head>
+<body class="popup">
+  <header class="popup-header" id="brand"><a class="brand" href="options.html" target="_blank"><img src="images/mark.svg" alt="" width="32" height="32"><span>Switchboard<small>A little less browser noise.</small></span></a><span class="version">01</span></header>
+  <main>
+    <div class="search-wrap" id="search-wrap"><span aria-hidden="true">⌕</span><input type="search" id="search" aria-label="Search extensions and apps" placeholder="Find an extension…" autocomplete="off"><kbd>/</kbd></div>
+    <section class="profile-strip" aria-label="Switch profiles"><div class="section-heading"><span>YOUR PROFILES</span><a href="profiles.html" target="_blank">Edit profiles ↗</a></div><div class="profile-chips" id="profile-chips"></div></section>
+    <div class="list-toolbar"><div class="filters" role="group" aria-label="Filter by status"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="enabled" aria-pressed="false">On</button><button type="button" data-filter="disabled" aria-pressed="false">Off</button></div><span id="count" class="muted"></span></div>
+    <div id="message" class="message" role="status" hidden></div>
+    <div id="extension-list" class="extension-list" aria-label="Extensions"><p class="empty">Loading your extensions…</p></div>
+  </main>
+  <footer class="popup-footer"><button type="button" id="pause" class="quiet-button" disabled>Pause extensions</button><div><a href="chrome://extensions/" data-open="chrome://extensions/" title="Open Chrome extension manager">Manage ↗</a><a href="options.html" target="_blank">Settings</a></div></footer>
+</body></html>
