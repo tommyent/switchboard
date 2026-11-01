@@ -10,9 +10,18 @@
 
 These tests use simulated Chrome APIs. They establish core logic and package structure, not live extension behavior.
 
-## Still required in an isolated Chrome profile
+## Headless UI verification — 2026-11-01
 
-Browser launch failed under the execution sandbox. These checks have not passed yet:
+- All 17 Node tests pass, including search across On/Off and restoration after clearing.
+- Actual popup, profiles and options assets rendered in isolated headless Chrome in both themes with illustrative Chrome API fixtures; no runtime exceptions reported.
+- Native Space activation of On/Off, `/` search focus, text entry and Backspace clearing verified both directions of search/filter restoration. Accessibility tree exposes the focused, named searchbox.
+- The whole search wrapper has an inset 3px focus ring; its top remains inside the main clipping boundary. Focused popup screenshots inspected in both themes.
+- Computed blue/background contrast: 6.05:1 light and 9.55:1 dark. Muted text minimum: 5.14:1 light and 5.98:1 dark. These are specific color-pair checks, not a full accessibility certification.
+- Regenerated all four toolbar PNG sizes from the updated generator. The old distribution ZIP was intentionally not rebuilt.
+
+## Still required with real extension APIs
+
+The headless UI checks use a loopback fixture server, not a loaded extension. These real-browser checks have not passed yet:
 
 - Load the packaged extension and verify the popup’s real dimensions, scrolling, long names, missing icons, light/dark appearance, and no console errors.
 - Activate native switches with Space and navigate every action with Tab. Check focus after toggling and profile changes.

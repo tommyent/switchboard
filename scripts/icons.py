@@ -11,11 +11,11 @@ def inside(x, y, left, top, width, height, radius):
 def pixel(x, y):
     if not inside(x, y, 0, 0, 128, 128, 32):
         return (0, 0, 0, 0)
-    color = (37, 101, 68, 255)
-    if inside(x, y, 28, 30, 72, 26, 13): color = (215, 239, 223, 255)
-    if (x - 86) ** 2 + (y - 43) ** 2 <= 81: color = (37, 101, 68, 255)
-    if inside(x, y, 28, 72, 72, 26, 13): color = (130, 183, 152, 255)
-    if (x - 42) ** 2 + (y - 85) ** 2 <= 81: color = (29, 72, 49, 255)
+    color = (36, 91, 175, 255)
+    if inside(x, y, 28, 30, 72, 26, 13): color = (232, 239, 251, 255)
+    if (x - 86) ** 2 + (y - 43) ** 2 <= 81: color = (36, 91, 175, 255)
+    if inside(x, y, 28, 72, 72, 26, 13): color = (156, 197, 255, 255)
+    if (x - 42) ** 2 + (y - 85) ** 2 <= 81: color = (27, 28, 38, 255)
     return color
 
 def chunk(kind, data):

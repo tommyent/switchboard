@@ -4,7 +4,7 @@ A compact Chrome extension manager with a redesigned popup, profile editor, and 
 
 ## Features
 
-- Enable or disable extensions, search by name, and filter by state.
+- Enable or disable extensions, search by name across all states, and filter by state when search is empty. Clearing search restores the selected filter.
 - Pin Favorites above the main list.
 - Create, rename, edit, and delete profiles; new profiles capture currently enabled extensions.
 - Include Always On extensions when applying profiles, with optional protection during pause.
