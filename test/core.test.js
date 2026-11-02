@@ -105,11 +105,13 @@ test('profile names reject invalid/duplicate values and preserve normal names', 
   assert.deepEqual(cleanProfiles({Work: ['a', null, 42, 'a'], bad: 'x'}), {Work: ['a']});
   assert.equal(Object.keys(defaults).length, 8);
 });
-test('search crosses On/Off filters and clearing it restores the selected filter', () => {
+test('search always respects On/Off/All filters, including empty and whitespace queries', () => {
   const items = fixture().items.filter(item => ['a', 'b'].includes(item.id));
-  assert.deepEqual(visibleItems(items, ' beta ', 'enabled').map(item => item.id), ['b']);
-  assert.deepEqual(visibleItems(items, ' alpha ', 'disabled').map(item => item.id), ['a']);
-  assert.deepEqual(visibleItems(items, 'a', 'enabled').map(item => item.id), ['a', 'b']);
+  assert.deepEqual(visibleItems(items, ' beta ', 'enabled').map(item => item.id), []);
+  assert.deepEqual(visibleItems(items, ' alpha ', 'disabled').map(item => item.id), []);
+  assert.deepEqual(visibleItems(items, 'a', 'enabled').map(item => item.id), ['a']);
+  assert.deepEqual(visibleItems(items, 'a', 'disabled').map(item => item.id), ['b']);
+  assert.deepEqual(visibleItems(items, 'a', 'all').map(item => item.id), ['a', 'b']);
   assert.deepEqual(visibleItems(items, '', 'enabled').map(item => item.id), ['a']);
   assert.deepEqual(visibleItems(items, '   ', 'disabled').map(item => item.id), ['b']);
 });

@@ -48,7 +48,7 @@ export async function saveProfiles(profiles, api = chrome) {
 export function visibleItems(items, query = '', filter = 'all', enabledFirst = false) {
   const q = query.trim().toLocaleLowerCase();
   return items.filter(item => item.name.toLocaleLowerCase().includes(q))
-    .filter(item => q || filter === 'all' || (filter === 'enabled' ? item.enabled : !item.enabled))
+    .filter(item => filter === 'all' || (filter === 'enabled' ? item.enabled : !item.enabled))
     .sort((a, b) => (enabledFirst ? Number(b.enabled) - Number(a.enabled) : 0) || a.name.localeCompare(b.name));
 }
 

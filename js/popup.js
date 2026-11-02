@@ -1,8 +1,9 @@
 import {loadState, visibleItems, isApp, canChange, profileLabel, profileChanges, matchesProfile, applyChanges, pauseOrRestore} from './core.js';
 import {$, node, button, icon, message, resultMessage, preserveFocus, installBrand} from './ui.js';
 
-let state, filter = 'all', busy = false;
+let state, filter = 'all', filterBeforeSearch, busy = false;
 function render() {
+  for (const control of document.querySelectorAll('[data-filter]')) control.setAttribute('aria-pressed', String(control.dataset.filter === filter));
   $('#brand').hidden = !state.options.showHeader;
   $('#search-wrap').hidden = !state.options.searchBox;
   const extensions = state.items.filter(item => !isApp(item));
@@ -105,10 +106,21 @@ async function refresh() {
   try { state = await loadState(); preserveFocus(render); }
   catch (error) { message(`Could not load your extensions. ${error.message}`, true); }
 }
-$('#search').addEventListener('input', () => { if (state) render(); });
+$('#search').addEventListener('input', () => {
+  if (!state?.options.searchBox) return;
+  if ($('#search').value.trim()) {
+    if (filterBeforeSearch === undefined) {
+      filterBeforeSearch = filter;
+      filter = 'all';
+    }
+  } else if (filterBeforeSearch !== undefined) {
+    filter = filterBeforeSearch;
+    filterBeforeSearch = undefined;
+  }
+  render();
+});
 for (const control of document.querySelectorAll('[data-filter]')) control.addEventListener('click', () => {
   filter = control.dataset.filter;
-  for (const other of document.querySelectorAll('[data-filter]')) other.setAttribute('aria-pressed', String(other === control));
   if (state) render();
 });
 $('#pause').addEventListener('click', () => run(() => pauseOrRestore(state), state.paused.length ? 'Extensions restored.' : 'Extensions paused. Restore them whenever you’re ready.'));
