@@ -28,6 +28,8 @@ Tests use Node’s built-in test runner. Packaging uses Python’s standard libr
 
 Only `management` and `storage` are requested. The code uses Chrome’s management API to list and toggle installed extensions, and storage for preferences and profiles. There are no analytics, remote scripts, content scripts, or host permissions. Pause state stays on the current device. Chrome Sync depends on the browser’s own sync settings.
 
+See the [privacy policy](PRIVACY.md) for local data handling and browser-managed synchronization.
+
 Switchboard is a separate extension with separate storage. It does not automatically read another extension’s saved profiles or preferences. No original installation or saved settings are modified by this project.
 
 ## Verification
