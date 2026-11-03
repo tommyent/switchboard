@@ -4,7 +4,7 @@ A compact Chrome extension manager with a redesigned popup, profile editor, and 
 
 ## Features
 
-- Enable or disable extensions, search by name across all states, and filter by state when search is empty. Clearing search restores the selected filter.
+- Enable or disable extensions and search by name. Starting a search selects All; choose On or Off to filter the results. Clearing search restores the filter selected before searching.
 - Pin Favorites above the main list.
 - Create, rename, edit, and delete profiles; new profiles capture currently enabled extensions.
 - Include Always On extensions when applying profiles, with optional protection during pause.
@@ -36,4 +36,4 @@ The core tests cover filtering, profile validation, protected extensions, partia
 
 ## Origin
 
-The feature model and storage conventions are adapted from [Extensity](https://github.com/sergiokas/Extensity). Switchboard uses new native JavaScript modules and a new interface. The upstream copyright, redistribution terms, and disclaimer are preserved in `LICENSE.md` and included in every package.
+Switchboard is derived from [Extensity](https://github.com/sergiokas/Extensity), adapting its feature model and storage conventions. Switchboard uses new native JavaScript modules and a new interface. The upstream copyright, redistribution terms, and disclaimer are preserved in `LICENSE.md` and included in every package.
